@@ -4,6 +4,8 @@
 #   point requests, 8 concurrent clients: 56 -> 64 req/s (DuckDB already uses several cores per request);
 #   12 range requests, 6 at a time:       7.6 s -> 4.4 s (bulk ranges are mostly Python, one core per process).
 # The bind stays 0.0.0.0:8000: the gateway (gateway.deepmining.ch) reaches the API directly on that address.
+# --timeout-worker-healthcheck 120: uvicorn kills a worker that does not answer its health check in time (5 s by
+# default); a long request (first V3 request of a worker, long range) kept workers busy longer and got them killed.
 [Unit]
 Description=OpenPrice API
 After=network.target
@@ -12,7 +14,7 @@ After=network.target
 Type=simple
 User=debian
 WorkingDirectory=/home/debian/OpenPrice-API/openprice-api
-ExecStart=/home/debian/OpenPrice-API/openprice-api/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 3
+ExecStart=/home/debian/OpenPrice-API/openprice-api/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 3 --timeout-worker-healthcheck 120
 Restart=on-failure
 RestartSec=5
 StandardOutput=journal
