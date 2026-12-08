@@ -1346,16 +1346,26 @@ The `deviation` field is `|DEX − CL| / CL` and corresponds directly to the `δ
 
 ## License and citation
 
-`SPDX-License-Identifier: MIT` for the code, `SPDX-License-Identifier: CC-BY-4.0` for the documentation and the data
-files.
+`SPDX-License-Identifier: MIT` for the code, `SPDX-License-Identifier: CC-BY-SA-4.0` for the documentation and the
+data files.
 
 - **Code** (`app/`, `tools/`, `tests/`, `config/`, `deploy/`, `interface-api/`): MIT License, see [`LICENSE`](LICENSE).
 - **Documentation and data files** (this README, `tests/golden/*.jsonl`, `tests/golden/*.json`): Creative Commons
-  Attribution 4.0 International (CC BY 4.0), see [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt).
-- **On-chain datasets** read by the API: published separately at <https://fair.deepmining.ch/> under CC BY 4.0
+  Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), see [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt).
+- **On-chain datasets** read by the API: published separately at <https://fair.deepmining.ch/> under CC BY-SA 4.0
   (extraction code: <https://github.com/DeepMining-Lab/Open_Price_Infra>).
 
-Versions of this repository up to commit `27e9d66` were distributed under CC BY 4.0 as a whole (`LICENSE.txt`); that
-grant remains valid for those versions.
+CC BY-SA 4.0 lets you share and adapt these works, including for commercial purposes, as long as you give appropriate
+credit and distribute your adaptations under the same license.
+
+If you use these data, directly or through the API, please cite the FairOnChain article:
+
+> N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli,
+> "SoK: Unified Blockchain Data Structure", in *2025 7th International Conference on Blockchain Computing and
+> Applications (BCCA)*, IEEE, 2025, pp. 310–325, doi:[10.1109/BCCA66705.2025.11229695](https://doi.org/10.1109/BCCA66705.2025.11229695).
 
 To cite the software, use [`CITATION.cff`](CITATION.cff) (GitHub shows it as "Cite this repository").
+
+Until December 2026, the documentation and the data files were published under CC BY 4.0; that grant remains valid for
+the copies obtained under it. Versions of this repository up to commit `27e9d66` were distributed under CC BY 4.0 as a
+whole (`LICENSE.txt`); that grant remains valid for those versions.

@@ -1,5 +1,7 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: >-
+  If you use this software, please cite it as below. The data it serves are published under CC BY-SA 4.0: if you use
+  them, please also cite the FairOnChain article listed under references.
 type: software
 title: "OpenPrice API"
 abstract: >-
@@ -22,3 +24,30 @@ keywords:
   - confidence index
   - provenance
   - reproducibility
+references:
+  - type: conference-paper
+    title: "SoK: Unified Blockchain Data Structure"
+    authors:
+      - family-names: Tovanich
+        given-names: Natkamon
+      - family-names: Sas
+        given-names: Madalina I.
+      - family-names: Lebrun
+        given-names: Christophe
+      - family-names: Thadthapong
+        given-names: Munthitra
+      - family-names: Knottenbelt
+        given-names: William J.
+      - family-names: Gaudinat
+        given-names: Arnaud
+      - family-names: Mattavelli
+        given-names: Marco
+    collection-title: "2025 7th International Conference on Blockchain Computing and Applications (BCCA)"
+    collection-type: proceedings
+    publisher:
+      name: IEEE
+    year: 2025
+    start: 310
+    end: 325
+    doi: "10.1109/BCCA66705.2025.11229695"
+    url: "https://doi.org/10.1109/BCCA66705.2025.11229695"
