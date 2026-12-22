@@ -589,9 +589,9 @@ sync that adds data (every 30 min with `deploy/`).
    (10 000), i.e. only the *oldest* rows: for the ETH/USDC pool this happened on ~99.6 % of dates
    (e.g. S_stat = 0.000 instead of 0.84 on 2022-05-12). V3 reads the whole window.
 2. **The windowed VWMP read is not truncated either** (it hit the same limit on ~6 % of ETH `day` windows).
-3. **110 duplicated swap events** of `eth_usdc_uniswap_v3_005` (same `tx_hash` + `log_index`, only the
-   extraction metadata differs) are ignored. The CSV is never modified. Chainlink rounds are de-duplicated the
-   same way on `(phase, aggregator_round)` (no duplicate there today).
+3. **Duplicated swap events** (same `tx_hash` + `log_index`, only the extraction metadata differs) are ignored.
+   The sync never modifies the CSV. Chainlink rounds are de-duplicated the same way on `(phase, aggregator_round)`.
+   The 31 files hold no duplicate today: the 110 of `eth_usdc_uniswap_v3_005` were removed on 2026-12-22.
 4. **Chainlink is read from the aggregator phase its proxy served at T** (`v3.chainlink_active_phase_only`,
    see [Chainlink aggregator phases](#chainlink-aggregator-phases)). V1/V2 take the latest round of the file,
    whatever its phase. This moves S_coh, the level-3 fallback, the S_stat reference of a cross-rate, and the
@@ -649,7 +649,7 @@ No other number is meant to differ; V3 only adds the [diagnostics](#diagnostics-
 [range pagination](#ranges-pagination-and-latency) below. `v3.legacy_truncation: true` replays V1/V2 exactly
 ((1), (2), (5), (6), (7), CSV-order ties, rounds of every phase and `missing_source` instead of `pre_genesis`), which lets
 `tests/golden/compare_v3.py --legacy` prove
-that V3 reproduces V2 (the only remaining differences are the windows containing the 110 duplicates).
+that V3 reproduces V2 (duplicates stay ignored in this mode, but the files no longer hold any).
 
 Two optimisations change no number: the viability checks of a candidate (as-of row, rows sharing its timestamp,
 24 h volume) are read in one query, and on windows expected to hold 2 000 swaps or more the MAD filter and the VWMP
@@ -678,9 +678,8 @@ about 61 bp at p95: a swap's own price includes the fee in its direction). Each 
 them through V3 (`compare_v3.py`). On a 245-request sample spanning the five assets, every granularity, and
 several market-stress dates (LUNA, the Aug-2024 flash crash, the Mar-2023 USDC depeg):
 
-* in `legacy_truncation` mode, **242/245 are byte-identical** to V2; the 3 remaining differences are
-  entirely explained by the 110 removed duplicates;
-* without the phase filter, the truncation fixes change only ETH (S_stat/C/`fragility_flag` and four
+* in `legacy_truncation` mode, **245/245 are byte-identical** to V2;
+* without the phase filter, the truncation fixes change only ETH (S_stat/C/`fragility_flag` and three
   `day`-granularity prices); **LINK, UNI, AAVE and COMP are unaffected**;
 * the validity fixes of 2026-09-24 (quality counters, explicit ties, versions, diagnostics) change **no
   number**: without the phase filter, 245/245 responses equal the capture taken before them
