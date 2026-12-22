@@ -1098,7 +1098,7 @@ to it) by `.github/workflows/pages.yml`, on every push to `main` that changes
 Build and deployment → Source: GitHub Actions*.
 
 That page calls the API through the gateway, so it needs a gateway API key. During the
-test phase, keys are given on request through the contact form of the OpenPrice site,
+test phase, keys are given on request through the contact page of the OpenPrice site,
 https://fair.deepmining.ch/contact (the **Request a key** link of the page opens it):
 
 - paste it in the **API key** field; the status dot then reads `ok`, `key required`
