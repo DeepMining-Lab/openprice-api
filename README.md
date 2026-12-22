@@ -954,7 +954,7 @@ switches enter the data version (`file_version`) exactly as when they are read o
 * Every CSV line is accounted for (`quality` in `GET /v3/datasets`): physical lines, rows read, lines dropped by
   the tolerant reader (e.g. longer than 100 KB), structural anomalies found by a strict RFC 4180 pass, unreadable
   timestamps (a header repeated mid-file), unreadable prices (the row is skipped, as V1/V2 did), other cells that
-  could not be converted (kept as NULL) and duplicates removed. On 2026-09-24 every counter is 0 for the 31 files;
+  could not be converted (kept as NULL) and duplicates removed. On 2026-12-22 every counter is 0 for the 31 files;
   a run that finds an anomaly writes a warning to the journal.
 * It is incremental: only bytes appended since the last run are read, after checking what was already consumed
   (header, last 64 KB, one 4 KB sample every 256 MB); a rewritten header, truncated or rewritten file triggers a

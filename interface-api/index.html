@@ -689,7 +689,7 @@ const I18N = {
       </span>
       <span class="tip-row">
         <span class="tip-tag v3">V3</span>
-        <span><strong>Même méthodologie et même schéma de réponse que V2</strong>, mais un moteur différent : les CSV sont pré-convertis en Parquet indexé au lieu d'être relus intégralement à chaque requête (~0,05&nbsp;s au lieu de 3 à 40&nbsp;s). Corrige aussi deux troncatures silencieuses de V1/V2 (fenêtre S_stat sur 7&nbsp;j et fenêtre VWMP <code>day</code>, plafonnées à 10&nbsp;000&nbsp;lignes) et ignore 110&nbsp;doublons d'échanges sur le pool ETH/USDC ; cela ne change que certains résultats ETH (voir README).</span>
+        <span><strong>Même méthodologie et même schéma de réponse que V2</strong>, mais un moteur différent : les CSV sont pré-convertis en Parquet indexé au lieu d'être relus intégralement à chaque requête (~0,05&nbsp;s au lieu de 3 à 40&nbsp;s). Corrige aussi deux troncatures silencieuses de V1/V2 (fenêtre S_stat sur 7&nbsp;j et fenêtre VWMP <code>day</code>, plafonnées à 10&nbsp;000&nbsp;lignes) ; cela ne change que certains résultats ETH (voir README).</span>
       </span>
       <span class="tip-row">
         <span class="muted">V1 et V2 restent inchangées (résultats reproductibles pour le mémoire) ; V3 est destinée à l'usage en production.</span>
@@ -840,7 +840,7 @@ const I18N = {
       </span>
       <span class="tip-row">
         <span class="tip-tag v3">V3</span>
-        <span><strong>Same methodology and response schema as V2</strong>, but a different engine: CSVs are pre-converted to an indexed Parquet store instead of being scanned in full on every request (~0.05&nbsp;s instead of 3 to 40&nbsp;s). Also fixes two silent V1/V2 truncations (the 7-day S_stat window and the <code>day</code>-granularity VWMP window, both capped at 10,000&nbsp;rows) and ignores 110&nbsp;duplicated swap events on the ETH/USDC pool; this only changes some ETH results (see README).</span>
+        <span><strong>Same methodology and response schema as V2</strong>, but a different engine: CSVs are pre-converted to an indexed Parquet store instead of being scanned in full on every request (~0.05&nbsp;s instead of 3 to 40&nbsp;s). Also fixes two silent V1/V2 truncations (the 7-day S_stat window and the <code>day</code>-granularity VWMP window, both capped at 10,000&nbsp;rows); this only changes some ETH results (see README).</span>
       </span>
       <span class="tip-row">
         <span class="muted">V1 and V2 stay unchanged (reproducible results for the mémoire); V3 is meant for production use.</span>

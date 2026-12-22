@@ -101,8 +101,8 @@ _H_PAGE = {
     description=(
         "Same source hierarchy, VWMP, peg neutralization and confidence model as `/v2`, "
         "served from an indexed Parquet store. Differences from V2: the S_stat 7-day window "
-        "and the windowed VWMP read are no longer truncated to 10 000 rows, 110 duplicated "
-        "swap events of the ETH/USDC pool are ignored, and Chainlink is read only from the aggregator "
+        "and the windowed VWMP read are no longer truncated to 10 000 rows, duplicated "
+        "swap events are ignored, and Chainlink is read only from the aggregator "
         "phase its proxy served at T. Source hierarchy corrections: `source=dex` never answers from "
         "Chainlink (and `source`/`branch` pairs that cannot both hold, or `branch=4`, return 422); a raw "
         "price is never built from an observation more than `v3.raw_max_age_seconds` (1 h) before T; an "

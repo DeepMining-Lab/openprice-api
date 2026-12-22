@@ -1,8 +1,8 @@
 """Permanent guards on the real data.
 
 * API V3 in legacy mode must reproduce the V2 golden master (tests/golden/v2_golden.jsonl, captured from the
-  unchanged V2 CSV engine). The only excused differences are the windows containing the 110 duplicated swaps
-  that V3 removes on purpose. Regenerate it only after a deliberate V2 change.
+  unchanged V2 CSV engine). Only differences around the days that held duplicated ETH swaps are excused, and none
+  is left since those were removed from the CSV on 2026-12-22. Regenerate it only after a deliberate V2 change.
 * Without the Chainlink phase filter and the source hierarchy corrections of 2026-09-25, V3 must reproduce its own
   capture of 2026-09-24, taken before the validity fixes of that day (tests/golden/v3_golden_base.jsonl): quality
   counters, explicit ties, versions, the batched reads, the in-DuckDB VWMP and the other additions change no number.

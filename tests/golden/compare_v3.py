@@ -8,8 +8,8 @@
                                                # V3 against its capture, V2 confidence calibration (before 2026-10-29)
 
 Exit code 0 only if every non-excused record is identical (floats: rel 1e-9).
-Against V2, records whose window can contain one of the 110 duplicated ETH swaps (removed in the
-Parquet store, on purpose) are reported separately as "dup-zone". The additive V3 fields (warning codes
+Against V2, differences around the days that held duplicated ETH swaps (removed from the CSV on 2026-12-22)
+are reported separately as "dup-zone": --legacy finds none since then. The additive V3 fields (warning codes
 in V3_DIAGNOSTIC_CODES, V3_PROVENANCE_FIELDS, V3_PARAMETER_KEYS) are stripped before the comparison: they
 never change a number and V2 has no equivalent. Against a V3 capture they are stripped on both sides and
 nothing is excused.
@@ -23,7 +23,7 @@ sys.path.insert(0, ROOT); os.chdir(ROOT)
 from app.config import get_config
 from app.v3.service import get_service, strip_v3_diagnostics
 
-# Days on which duplicated (tx_hash, log_index) rows exist in eth_usdc_uniswap_v3_005.csv.
+# Days on which eth_usdc_uniswap_v3_005.csv held duplicated (tx_hash, log_index) rows, until 2026-12-22.
 DUP_DAYS = ["2023-12-05", "2026-05-20", "2026-05-22", "2026-05-23"]
 
 
